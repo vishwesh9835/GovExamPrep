@@ -1,0 +1,114 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: #F8FAFF;
+    color: #0F172A;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,h2,h3,h4,h5 { font-weight: 700; letter-spacing: -0.02em; }
+}
+
+@layer components {
+  /* ── Buttons ──────────────────────────────────────────────── */
+  .btn-primary {
+    @apply bg-primary text-white px-5 py-2.5 rounded-xl font-semibold text-sm
+           shadow-md hover:bg-primary-dark active:scale-95
+           transition-all duration-150 flex items-center gap-2 disabled:opacity-50;
+  }
+  .btn-secondary {
+    @apply bg-white text-primary border border-primary/20 px-5 py-2.5 rounded-xl
+           font-semibold text-sm hover:bg-primary-50 active:scale-95
+           transition-all duration-150 flex items-center gap-2;
+  }
+  .btn-danger {
+    @apply bg-danger text-white px-5 py-2.5 rounded-xl font-semibold text-sm
+           hover:bg-red-600 active:scale-95 transition-all duration-150 flex items-center gap-2;
+  }
+  .btn-ghost {
+    @apply text-slate-600 px-4 py-2 rounded-xl font-medium text-sm
+           hover:bg-slate-100 active:scale-95 transition-all duration-150 flex items-center gap-2;
+  }
+  .btn-sm   { @apply !px-3 !py-1.5 !text-xs !rounded-lg; }
+  .btn-icon { @apply !px-2.5 !py-2.5 !rounded-xl; }
+
+  /* ── Cards ────────────────────────────────────────────────── */
+  .card {
+    @apply bg-white rounded-2xl shadow-card border border-slate-100
+           hover:shadow-card-hover transition-all duration-200;
+  }
+  .card-flat { @apply bg-white rounded-2xl border border-slate-100; }
+
+  /* ── Inputs ───────────────────────────────────────────────── */
+  .input {
+    @apply w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm
+           focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary
+           bg-white transition-all placeholder:text-slate-400;
+  }
+  .select {
+    @apply input appearance-none cursor-pointer;
+  }
+  .label { @apply block text-sm font-semibold text-slate-700 mb-1.5; }
+
+  /* ── Badges ───────────────────────────────────────────────── */
+  .badge         { @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold; }
+  .badge-primary { @apply badge bg-primary-100 text-primary; }
+  .badge-success { @apply badge bg-emerald-100 text-emerald-700; }
+  .badge-warning { @apply badge bg-amber-100 text-amber-700; }
+  .badge-danger  { @apply badge bg-red-100 text-red-600; }
+  .badge-gray    { @apply badge bg-slate-100 text-slate-600; }
+
+  /* ── Page header ──────────────────────────────────────────── */
+  .page-header {
+    @apply bg-gradient-to-r from-primary to-indigo-500 text-white rounded-2xl p-7 mb-6
+           shadow-glow;
+  }
+
+  /* ── Stat card ────────────────────────────────────────────── */
+  .stat-card {
+    @apply card p-5 flex items-center gap-4;
+  }
+  .stat-icon {
+    @apply w-12 h-12 rounded-xl flex items-center justify-center text-xl flex-shrink-0;
+  }
+
+  /* ── Table ────────────────────────────────────────────────── */
+  .table-wrap { @apply overflow-x-auto rounded-2xl border border-slate-100; }
+  .table      { @apply w-full text-sm; }
+  .table th   { @apply px-4 py-3 text-left font-semibold text-slate-500 bg-slate-50 border-b border-slate-100 text-xs uppercase tracking-wide; }
+  .table td   { @apply px-4 py-3.5 border-b border-slate-50 text-slate-700; }
+  .table tbody tr:hover { @apply bg-primary-50/40; }
+  .table tbody tr:last-child td { @apply border-b-0; }
+
+  /* ── Sidebar ──────────────────────────────────────────────── */
+  .sidebar-link {
+    @apply flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium
+           text-slate-600 hover:bg-primary-50 hover:text-primary transition-all;
+  }
+  .sidebar-link.active {
+    @apply bg-primary-100 text-primary font-semibold;
+  }
+
+  /* ── Empty state ──────────────────────────────────────────── */
+  .empty-state {
+    @apply flex flex-col items-center justify-center py-16 text-slate-400;
+  }
+}
+
+/* ── Scrollbar ────────────────────────────────────────────── */
+::-webkit-scrollbar       { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #f1f5f9; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+/* ── Gradient text ────────────────────────────────────────── */
+.gradient-text {
+  background: linear-gradient(135deg, #4F46E5, #0EA5E9);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
